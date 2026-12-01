@@ -36,9 +36,9 @@
 
 <section class="page-head">
   <div class="wrap">
-    <span class="eyebrow">Contact</span>
-    <h1>Prenons rendez-vous.</h1>
-    <p>Décrivez votre besoin en quelques lignes ou indiquez une date souhaitée. Vous pouvez aussi nous joindre directement sur WhatsApp.</p>
+    <span class="eyebrow" th:text="${@cms.t('contact.head.eyebrow')}">Contact</span>
+    <h1 th:text="${@cms.t('contact.head.title')}">Prenons rendez-vous.</h1>
+    <p th:text="${@cms.t('contact.head.subtitle')}">Décrivez votre besoin en quelques lignes ou indiquez une date souhaitée. Vous pouvez aussi nous joindre directement sur WhatsApp.</p>
   </div>
 </section>
 
@@ -92,7 +92,7 @@
         </div>
         <div class="ci-block">
           <h4>Téléphone</h4>
-          <p>+243 820 289 200</p>
+          <p>+243 847 665 028</p>
         </div>
         <div class="ci-block">
           <h4>Horaires</h4>
@@ -122,13 +122,13 @@
     <div class="footer-top">
       <div class="footer-brand">
         <a href="/" class="brand"><span class="mark"></span>EVA Compta Consulting</a>
-        <p>Cabinet d'expertise fiscale, comptable et d'audit à Kinshasa. Nous accompagnons entreprises et institutions dans la sécurisation de leurs obligations en RDC.</p>
+        <p th:text="${@cms.t('footer.brand.text')}">Cabinet d'expertise fiscale, comptable et d'audit à Kinshasa. Nous accompagnons entreprises et institutions dans la sécurisation de leurs obligations en RDC.</p>
         <form class="footer-news">
           <input type="email" placeholder="Votre email professionnel" data-fr-ph="Votre email professionnel" data-en-ph="Your work email" aria-label="Email newsletter">
           <button type="submit" aria-label="S'inscrire"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </form>
         <div class="footer-social">
-          <a href="https://wa.me/243820289200" aria-label="WhatsApp" title="WhatsApp" target="_blank" rel="noopener">
+          <a href="https://wa.me/243847665028" aria-label="WhatsApp" title="WhatsApp" target="_blank" rel="noopener">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
           </a>
           <a href="https://www.facebook.com/evariste.bitumbila.9" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener">
@@ -141,7 +141,7 @@
       </div>
       <div class="footer-col"><h4>Services</h4><a href="/services">Expertise fiscale</a><a href="/services">Expertise comptable</a><a href="/services">Audit & commissariat</a><a href="/services">Formation</a></div>
       <div class="footer-col"><h4>Cabinet</h4><a href="/cabinet">À propos</a><a href="/cabinet">Nos associés</a><a href="/faq">FAQ</a></div>
-      <div class="footer-col"><h4>Contact</h4><a href="/contact">Kinshasa, Gombe</a><a href="tel:+243820289200">+243 820 289 200</a><a href="mailto:evabitumbila@gmail.com">evabitumbila@gmail.com</a></div>
+      <div class="footer-col"><h4>Contact</h4><a href="/contact">Kinshasa, Gombe</a><a href="tel:+243847665028">+243 847 665 028</a><a href="mailto:evabitumbila@gmail.com">evabitumbila@gmail.com</a></div>
     </div>
     <div class="footer-bottom"><span>© 2026 EVA Compta Consulting SARL. Tous droits réservés.</span><span>Mentions légales · Confidentialité · Déontologie</span></div>
   </div>
@@ -165,7 +165,7 @@
         Bonjour 👋<br>Comment pouvons-nous vous aider aujourd'hui ? Posez votre question, nous vous répondons sur WhatsApp.
       </div>
     </div>
-    <a class="wa-start" href="https://wa.me/243820289200?text=Bonjour%20EVA%20Compta%20Consulting%2C%20je%20souhaite%20des%20informations%20sur%20vos%20services." target="_blank" rel="noopener">
+    <a class="wa-start" href="https://wa.me/243847665028?text=Bonjour%20EVA%20Compta%20Consulting%2C%20je%20souhaite%20des%20informations%20sur%20vos%20services." target="_blank" rel="noopener">
       <i class="fa-brands fa-whatsapp"></i> Démarrer la conversation
     </a>
   </div>
@@ -176,6 +176,9 @@
 </div>
 
 <script src="/translations.js"></script>
+<script th:inline="javascript">
+  Object.assign(window.TRANSLATIONS, /*[[${@cms.translationsMap()}]]*/ {});
+</script>
 <script src="/main.js"></script>
 </body>
 </html>

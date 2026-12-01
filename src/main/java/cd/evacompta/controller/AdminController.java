@@ -5,9 +5,12 @@ import cd.evacompta.model.Module;
 import cd.evacompta.repository.*;
 import cd.evacompta.service.FileStorageService;
 import cd.evacompta.service.FormationService;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.authentication.logout.SecurityContextLogoutHandler;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -277,10 +280,12 @@ public class AdminController {
         return "redirect:/admin/associes";
     }
 
-    /* ===================== MOT DE PASSE ===================== */
+    /* ===================== IDENTIFIANTS (e-mail / mot de passe) ===================== */
 
     @GetMapping("/password")
-    public String passwordForm(Model model) {
+    public String passwordForm(Model model, Authentication auth) {
+        AdminUser user = adminRepo.findByEmailIgnoreCase(auth.getName()).orElse(null);
+        model.addAttribute("currentEmail", user != null ? user.getEmail() : auth.getName());
         model.addAttribute("page", "admin");
         return "admin/password";
     }
@@ -303,6 +308,31 @@ public class AdminController {
             user.setPassword(encoder.encode(nouveau));
             adminRepo.save(user);
             ra.addFlashAttribute("msg", "Mot de passe modifié avec succès.");
+        }
+        return "redirect:/admin/password";
+    }
+
+    @PostMapping("/email")
+    public String changeEmail(@RequestParam String motDePasse,
+                              @RequestParam String nouvelEmail,
+                              Authentication auth,
+                              HttpServletRequest request,
+                              HttpServletResponse response,
+                              RedirectAttributes ra) {
+        AdminUser user = adminRepo.findByEmailIgnoreCase(auth.getName()).orElse(null);
+        if (user == null) { ra.addFlashAttribute("err", "Utilisateur introuvable."); return "redirect:/admin/password"; }
+        String email = nouvelEmail == null ? "" : nouvelEmail.trim();
+        if (!encoder.matches(motDePasse, user.getPassword())) {
+            ra.addFlashAttribute("err", "Mot de passe incorrect.");
+        } else if (!email.matches("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$")) {
+            ra.addFlashAttribute("err", "Adresse e-mail invalide.");
+        } else if (!email.equalsIgnoreCase(user.getEmail()) && adminRepo.existsByEmailIgnoreCase(email)) {
+            ra.addFlashAttribute("err", "Cette adresse e-mail est déjà utilisée.");
+        } else {
+            user.setEmail(email);
+            adminRepo.save(user);
+            new SecurityContextLogoutHandler().logout(request, response, auth);
+            return "redirect:/login?emailChanged";
         }
         return "redirect:/admin/password";
     }

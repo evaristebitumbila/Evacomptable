@@ -6,4 +6,5 @@ import java.util.Optional;
 
 public interface AdminUserRepository extends JpaRepository<AdminUser, Long> {
     Optional<AdminUser> findByEmailIgnoreCase(String email);
+    boolean existsByEmailIgnoreCase(String email);
 }

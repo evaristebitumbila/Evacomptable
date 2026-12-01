@@ -10,20 +10,14 @@
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/admin.css">
 </head>
-<body>
-<header class="site-header">
-  <div class="wrap nav">
-    <a href="/" class="brand"><img src="/logo.png" alt="EVA Compta Consulting SARL" class="brand-logo"></a>
-    <div style="margin-left:auto;display:flex;gap:12px;align-items:center;">
-      <a href="/" class="nav-cta" style="background:var(--ink-soft);">Voir le site</a>
-      <form th:action="@{/logout}" method="post" style="margin:0;">
-        <button type="submit" class="nav-cta" style="border:none;cursor:pointer;"><i class="fa-solid fa-right-from-bracket"></i> Se déconnecter</button>
-      </form>
-    </div>
-  </div>
-</header>
+<body class="bo-body">
+<div class="bo-shell">
+  <aside th:replace="~{admin/_sidebar :: sidebar(active='associes')}"></aside>
 
-<div class="bo-wrap">
+  <div class="bo-main">
+    <header th:replace="~{admin/_sidebar :: topbar(title='Associés')}"></header>
+
+    <div class="bo-wrap">
   <div class="bo-head">
     <h1><i class="fa-solid fa-user-tie" style="color:var(--accent);"></i> Associés</h1>
     <a th:href="@{/admin/associes/new}" class="btn-bo"><i class="fa-solid fa-plus"></i> Nouvel associé</a>
@@ -32,12 +26,6 @@
     Tant qu'aucun associé n'est enregistré ici, la section n'apparaît pas du tout sur le site public.</p>
 
   <div class="bo-flash" th:if="${msg}" th:text="${msg}"></div>
-
-  <div class="bo-tabs">
-    <a th:href="@{/admin}" class="bo-tab"><i class="fa-solid fa-graduation-cap"></i> Formations</a>
-    <a th:href="@{/admin/associes}" class="bo-tab on"><i class="fa-solid fa-user-tie"></i> Associés</a>
-    <a th:href="@{/admin/password}" class="bo-tab"><i class="fa-solid fa-key"></i> Mot de passe</a>
-  </div>
 
   <div class="bo-card">
     <h2><i class="fa-solid fa-list"></i> Associés publiés (<span th:text="${associes.size()}">0</span>)</h2>
@@ -62,6 +50,8 @@
           <button type="submit" class="btn-bo danger sm"><i class="fa-solid fa-trash"></i></button>
         </form>
       </div>
+    </div>
+  </div>
     </div>
   </div>
 </div>

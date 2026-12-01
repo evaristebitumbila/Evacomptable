@@ -4,6 +4,9 @@ import cd.evacompta.model.*;
 import cd.evacompta.model.Module;
 import cd.evacompta.repository.AdminUserRepository;
 import cd.evacompta.repository.FormationRepository;
+import cd.evacompta.repository.SiteContentRepository;
+import cd.evacompta.service.ContentCatalog;
+import cd.evacompta.service.SiteContentService;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -20,6 +23,8 @@ public class DataInitializer {
     @Bean
     CommandLineRunner initData(AdminUserRepository adminRepo,
                                FormationRepository formationRepo,
+                               SiteContentRepository contentRepo,
+                               SiteContentService contentService,
                                PasswordEncoder encoder) {
         return args -> {
             if (adminRepo.count() == 0) {
@@ -28,6 +33,17 @@ public class DataInitializer {
                         encoder.encode("evariste2026")
                 ));
             }
+
+            // Cree les blocs de texte du site (onglet "Contenu") s'ils n'existent pas encore.
+            // Idempotent : ne touche jamais une valeur deja modifiee par l'admin.
+            boolean contentAdded = false;
+            for (ContentCatalog.Def def : ContentCatalog.ALL) {
+                if (!contentRepo.existsByContentKey(def.key())) {
+                    contentRepo.save(new SiteContent(def.key(), def.page(), def.label(), def.fr(), def.en()));
+                    contentAdded = true;
+                }
+            }
+            if (contentAdded) contentService.refresh();
 
             if (formationRepo.count() == 0) {
 

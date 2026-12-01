@@ -27,6 +27,9 @@
   <div class="bo-flash err" th:if="${param.error}" style="margin-top:18px;">
     Adresse e-mail ou mot de passe incorrect.
   </div>
+  <div class="bo-flash" th:if="${param.emailChanged}" style="margin-top:18px;">
+    Adresse e-mail mise à jour. Reconnectez-vous avec votre nouvelle adresse.
+  </div>
 
   <form th:action="@{/login}" method="post">
     <label for="username">Adresse e-mail</label>

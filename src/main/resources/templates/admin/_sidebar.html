@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<aside class="bo-sidebar" th:fragment="sidebar(active)">
+  <a href="/" class="bo-side-logo"><img src="/logo.png" alt="EVA Compta Consulting SARL"></a>
+
+  <nav class="bo-side-nav">
+    <a th:href="@{/admin}" class="bo-side-link" th:classappend="${active == 'formations'} ? 'on'">
+      <i class="fa-solid fa-graduation-cap"></i><span>Formations</span>
+    </a>
+    <a th:href="@{/admin/associes}" class="bo-side-link" th:classappend="${active == 'associes'} ? 'on'">
+      <i class="fa-solid fa-user-tie"></i><span>Associés</span>
+    </a>
+    <a th:href="@{/admin/contenu}" class="bo-side-link" th:classappend="${active == 'contenu'} ? 'on'">
+      <i class="fa-solid fa-pen-to-square"></i><span>Contenu du site</span>
+    </a>
+    <a th:href="@{/admin/password}" class="bo-side-link" th:classappend="${active == 'password'} ? 'on'">
+      <i class="fa-solid fa-key"></i><span>Identifiants</span>
+    </a>
+  </nav>
+
+  <div class="bo-side-foot">
+    <a href="/" class="bo-side-link"><i class="fa-solid fa-arrow-up-right-from-square"></i><span>Voir le site</span></a>
+    <form th:action="@{/logout}" method="post">
+      <button type="submit" class="bo-side-link bo-side-logout"><i class="fa-solid fa-right-from-bracket"></i><span>Se déconnecter</span></button>
+    </form>
+  </div>
+</aside>
+
+<header class="bo-topbar" th:fragment="topbar(title)">
+  <div class="bo-topbar-title" th:text="${title}">Back office</div>
+  <div class="bo-topbar-actions">
+    <span class="bo-avatar" th:text="${#strings.toUpperCase(#strings.substring(#authentication.name,0,1))}"
+          th:title="${#authentication.name}">A</span>
+  </div>
+</header>
+
+</body>
+</html>

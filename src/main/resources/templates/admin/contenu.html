@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contenu du site — Back office</title>
+<link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/fontawesome.css">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/admin.css">
+<style>
+  .ct-toolbar { background:var(--paper); padding-bottom:4px; margin-bottom:6px; }
+  .ct-search { position:relative; margin-bottom:14px; }
+  .ct-search i { position:absolute; left:16px; top:50%; transform:translateY(-50%); color:var(--mist); font-size:14px; }
+  .ct-search input { width:100%; padding:13px 16px 13px 42px; border:1.5px solid var(--line); border-radius:11px;
+    font-family:var(--sans); font-size:14.5px; background:#fff; color:var(--ink-soft); box-sizing:border-box; }
+  .ct-search input:focus { outline:none; border-color:var(--accent); }
+  .ct-count { position:absolute; right:14px; top:50%; transform:translateY(-50%); font-size:12px; color:var(--mist); }
+
+  .ct-jump { display:flex; flex-wrap:wrap; gap:8px; }
+  .ct-jump a { text-decoration:none; background:#fff; border:1.5px solid var(--line); color:var(--ink-soft);
+    font-size:13px; font-weight:600; padding:8px 16px; border-radius:999px; display:inline-flex; align-items:center; gap:7px;
+    transition:border-color .15s, color .15s; }
+  .ct-jump a i { color:var(--accent); font-size:11px; }
+  .ct-jump a:hover { border-color:var(--accent); color:var(--accent-deep); }
+  .ct-jump a .n { color:var(--mist); font-weight:400; }
+
+  .ct-group { background:#fff; border:1px solid var(--line); border-radius:14px; margin-bottom:16px; overflow:hidden;
+    scroll-margin-top:84px; }
+  .ct-group > summary { cursor:pointer; padding:18px 22px; font-family:var(--serif); font-size:1.1rem; color:var(--ink-soft);
+    list-style:none; display:flex; align-items:center; justify-content:space-between; gap:12px; background:var(--paper); }
+  .ct-group > summary::-webkit-details-marker { display:none; }
+  .ct-group > summary .lft { display:flex; align-items:center; gap:10px; }
+  .ct-group > summary .lft i { color:var(--accent); font-size:15px; }
+  .ct-group > summary .n { font-family:var(--sans); font-size:12px; color:var(--mist); font-weight:600;
+    background:#fff; border:1px solid var(--line); border-radius:999px; padding:4px 11px; }
+  .ct-group > summary .car { color:var(--mist); font-size:13px; transition:transform .2s; }
+  .ct-group[open] > summary .car { transform:rotate(180deg); }
+
+  .ct-items { padding:6px 22px 22px; display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .ct-item { border:1px solid var(--line); border-radius:12px; padding:16px 18px; background:#fff;
+    transition:border-color .15s, box-shadow .15s; }
+  .ct-item:hover { border-color:#d8dee8; box-shadow:0 6px 18px -14px rgba(2,27,64,0.35); }
+  .ct-item .lbl { font-size:13px; font-weight:600; color:var(--ink-soft); margin-bottom:12px;
+    display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .ct-item .lbl .dirty { font-size:10.5px; font-weight:700; color:var(--accent); text-transform:uppercase;
+    letter-spacing:.04em; opacity:0; transition:opacity .15s; }
+  .ct-item.is-dirty .lbl .dirty { opacity:1; }
+  .ct-item .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .ct-item .col label { display:block; font-size:10.5px; font-weight:700; color:var(--mist); margin-bottom:5px;
+    text-transform:uppercase; letter-spacing:.05em; }
+  .ct-item textarea { width:100%; border:1px solid var(--line); border-radius:8px; padding:10px 12px;
+    font-family:var(--sans); font-size:13.5px; line-height:1.55; min-height:72px; resize:vertical; background:var(--paper); }
+  .ct-item textarea:focus { outline:none; border-color:var(--accent); background:#fff; }
+  .ct-item .save { margin-top:12px; }
+  .ct-item.ct-hide { display:none; }
+
+  @media (max-width:860px) { .ct-items { grid-template-columns:1fr; } }
+  @media (max-width:640px) { .ct-item .row { grid-template-columns:1fr; } }
+</style>
+</head>
+<body class="bo-body">
+<div class="bo-shell">
+  <aside th:replace="~{admin/_sidebar :: sidebar(active='contenu')}"></aside>
+
+  <div class="bo-main">
+    <header th:replace="~{admin/_sidebar :: topbar(title='Contenu du site')}"></header>
+
+    <div class="bo-wrap">
+  <div class="bo-head">
+    <h1><i class="fa-solid fa-pen-to-square" style="color:var(--accent);"></i> Contenu du site</h1>
+    <a th:href="@{/admin}" class="btn-bo ghost"><i class="fa-solid fa-arrow-left"></i> Retour</a>
+  </div>
+
+  <div class="bo-flash" th:if="${msg}" th:text="${msg}"></div>
+  <div class="bo-flash err" th:if="${err}" th:text="${err}"></div>
+
+  <p style="color:var(--mist);font-size:14px;margin-bottom:18px;">
+    Modifiez ici les titres et paragraphes affichés sur le site public. Chaque bloc a une version française et une version anglaise (affichée quand le visiteur bascule la langue).
+  </p>
+
+  <div class="ct-toolbar">
+    <div class="ct-search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="ct-search-input" placeholder="Rechercher un bloc (ex : hero, témoignage, FAQ…)" autocomplete="off">
+      <span class="ct-count" id="ct-search-count"></span>
+    </div>
+    <div class="ct-jump">
+      <a th:each="entry : ${byPage}" th:href="'#grp-' + ${entry.key}">
+        <i class="fa-solid fa-circle"></i>
+        <span th:text="${entry.key}">Page</span>
+        <span class="n" th:text="${entry.value.size()}">0</span>
+      </a>
+    </div>
+  </div>
+
+  <details class="ct-group" th:each="entry : ${byPage}" th:id="'grp-' + ${entry.key}">
+    <summary>
+      <span class="lft"><i class="fa-solid fa-file-lines"></i> <span th:text="${entry.key}">Page</span></span>
+      <span style="display:flex;align-items:center;gap:10px;">
+        <span class="n" th:text="${entry.value.size()} + ' blocs'">0 blocs</span>
+        <i class="fa-solid fa-chevron-down car"></i>
+      </span>
+    </summary>
+    <div class="ct-items">
+      <div class="ct-item" th:each="c : ${entry.value}" th:attr="data-label=${#strings.toLowerCase(c.label)}">
+        <div class="lbl"><span th:text="${c.label}">Libellé</span> <span class="dirty">Non enregistré</span></div>
+        <form th:action="@{'/admin/contenu/' + ${c.contentKey}}" method="post" class="ct-form">
+          <div class="row">
+            <div class="col">
+              <label>Français</label>
+              <textarea name="valueFr" required th:text="${c.valueFr}"></textarea>
+            </div>
+            <div class="col">
+              <label>Anglais</label>
+              <textarea name="valueEn" th:text="${c.valueEn}"></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn-bo save"><i class="fa-solid fa-check"></i> Enregistrer</button>
+        </form>
+      </div>
+    </div>
+  </details>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('.ct-form').forEach(function (form) {
+    var item = form.closest('.ct-item');
+    form.querySelectorAll('textarea').forEach(function (ta) {
+      ta.addEventListener('input', function () { item.classList.add('is-dirty'); });
+    });
+    form.addEventListener('submit', function () { item.classList.remove('is-dirty'); });
+  });
+
+  var searchInput = document.getElementById('ct-search-input');
+  var searchCount = document.getElementById('ct-search-count');
+  var allItems = Array.prototype.slice.call(document.querySelectorAll('.ct-item'));
+  var allGroups = Array.prototype.slice.call(document.querySelectorAll('.ct-group'));
+
+  searchInput.addEventListener('input', function () {
+    var q = searchInput.value.trim().toLowerCase();
+    if (!q) {
+      allItems.forEach(function (it) { it.classList.remove('ct-hide'); });
+      searchCount.textContent = '';
+      return;
+    }
+    var matches = 0;
+    allGroups.forEach(function (group) {
+      var items = group.querySelectorAll('.ct-item');
+      var groupHasMatch = false;
+      items.forEach(function (it) {
+        var hay = (it.getAttribute('data-label') || '') + ' ' + it.textContent.toLowerCase();
+        var ok = hay.indexOf(q) !== -1;
+        it.classList.toggle('ct-hide', !ok);
+        if (ok) { groupHasMatch = true; matches++; }
+      });
+      group.open = groupHasMatch;
+      group.style.display = groupHasMatch ? '' : 'none';
+    });
+    searchCount.textContent = matches + ' résultat' + (matches === 1 ? '' : 's');
+  });
+</script>
+</body>
+</html>

@@ -309,6 +309,7 @@ section { padding: 100px 0; }
 .prose ul { margin: 0 0 22px 0; list-style: none; }
 .prose li { padding-left: 26px; position: relative; margin-bottom: 12px; color: var(--ink-soft); }
 .prose li::before { content: ""; position: absolute; left: 0; top: 11px; width: 8px; height: 8px; background: var(--amber); border-radius: 50%; }
+.band .prose p, .band .prose li { color: var(--mist-light); }
 
 /* team grid */
 .team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }

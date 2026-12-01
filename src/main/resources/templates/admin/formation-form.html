@@ -10,20 +10,14 @@
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/admin.css">
 </head>
-<body>
-<header class="site-header">
-  <div class="wrap nav">
-    <a href="/" class="brand"><img src="/logo.png" alt="EVA Compta Consulting SARL" class="brand-logo"></a>
-    <div style="margin-left:auto;display:flex;gap:12px;align-items:center;">
-      <a href="/" class="nav-cta" style="background:var(--ink-soft);">Voir le site</a>
-      <form th:action="@{/logout}" method="post" style="margin:0;">
-        <button type="submit" class="nav-cta" style="border:none;cursor:pointer;"><i class="fa-solid fa-right-from-bracket"></i> Se déconnecter</button>
-      </form>
-    </div>
-  </div>
-</header>
+<body class="bo-body">
+<div class="bo-shell">
+  <aside th:replace="~{admin/_sidebar :: sidebar(active='formations')}"></aside>
 
-<div class="bo-wrap">
+  <div class="bo-main">
+    <header th:replace="~{admin/_sidebar :: topbar(title='Formations')}"></header>
+
+    <div class="bo-wrap">
   <div class="bo-head">
     <h1><i class="fa-solid fa-graduation-cap" style="color:var(--accent);"></i>
       <span th:text="${formation.id != null}? 'Modifier la formation' : 'Nouvelle formation'">Formation</span>
@@ -77,12 +71,14 @@
       </div>
     </form>
   </div>
+    </div>
+  </div>
 </div>
 
 <script>
   function fmt(cmd){ document.getElementById('rte').focus(); document.execCommand(cmd,false,null); }
   function addLink(){
-    var url = prompt('Adresse du lien (ex : https://wa.me/243820289200) :');
+    var url = prompt('Adresse du lien (ex : https://wa.me/243847665028) :');
     if(!url) return;
     document.getElementById('rte').focus();
     document.execCommand('createLink', false, url);
