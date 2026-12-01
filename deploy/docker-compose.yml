@@ -1,0 +1,21 @@
+services:
+  app:
+    image: ghcr.io/evaristebitumbila/evacomptable:latest
+    container_name: evacomptable
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "8080:8080"
+    volumes:
+      - app_data:/app/data
+      - app_uploads:/app/uploads
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/login"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  app_data:
+  app_uploads:
